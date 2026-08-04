@@ -18,10 +18,30 @@ int main()
     {
         int n;
         cin >> n;
-        string s;
-        cin >> s;
+        string a, b;
+        cin >> a >> b;
 
-        
+        int oddA = 0, evenA = 0;
+        int oddB = 0, evenB = 0;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (i % 2 == 0)
+            {
+                evenA += (a[i] - '0');
+                evenB += (b[i] - '0');
+            }
+            else
+            {
+                oddA += (a[i] - '0');
+                oddB += (b[i] - '0');
+            }
+        }
+
+        if (evenA == evenB && oddA == oddB)
+            cout << "YES\n";
+        else
+            cout << "NO\n";
     }
 
     return 0;
