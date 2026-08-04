@@ -16,8 +16,26 @@ int main()
     cin >> t;
     while (t--)
     {
-        int a, b, c;
-        cin >> a >> b >> c;
+        vector<int> a(3);
+        cin >> a[0] >> a[1] >> a[2];
+
+        int rounds = 0;
+
+        while (true)
+        {
+            // If any two are equal, game ends
+            if (a[0] == a[1] || a[1] == a[2] || a[0] == a[2])
+                break;
+
+            int mx = max_element(a.begin(), a.end()) - a.begin();
+            int mn = min_element(a.begin(), a.end()) - a.begin();
+
+            a[mx]--;
+            a[mn]++;
+            rounds++;
+        }
+
+        cout << rounds << endl;
     }
 
     return 0;
