@@ -16,8 +16,8 @@ int main()
     cin >> t;
     while (t--)
     {
-        ll n, k, x;
-        cin >> n >> k >> x;
+        ll n, k, p;
+        cin >> n >> k >> p;
 
         vector<ll> a(n);
 
@@ -40,7 +40,10 @@ int main()
             {
                 juiceSum += a[j];
             }
-            ll current = sum - juiceSum + (i + 1) * x
+
+            
+            ll current = sum - juiceSum + (i + 1) * p;
+
             ans = max(ans, current);
         }
 
