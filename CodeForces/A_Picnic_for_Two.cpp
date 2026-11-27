@@ -3,7 +3,6 @@ using namespace std;
 
 #define ll long long
 #define endl '\n'
-#define all(x) (x).begin(), (x).end()
 
 // Author: Abdullah all Mojahid
 
@@ -14,12 +13,18 @@ int main()
 
     int t;
     cin >> t;
+
     while (t--)
     {
-        int l, a, b;
-        cin >> l >> a >> b;
+        ll n, a, b;
+        cin >> n >> a >> b;
 
-        
+        ll g1 = gcd(n, a);
+        ll g2 = gcd(n, b);
+
+        ll ans = n / lcm(g1, g2);
+
+        cout << ans << endl;
     }
 
     return 0;
